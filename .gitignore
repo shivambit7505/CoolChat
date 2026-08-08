@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+package-lock.json
+
+# Environment & Credentials
+.env
+.env.local
+*.pem
+*.key
+
+# Build outputs
+dist/
+build/
+.expo/
+web-build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Operating System
+.DS_Store
+Thumbs.db

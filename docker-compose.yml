@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: securex-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: securex_admin
+      POSTGRES_PASSWORD: securex_super_secret_pass
+      POSTGRES_DB: securex_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d
+
+  redis:
+    image: redis:7-alpine
+    container_name: securex-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  server:
+    build: ./server
+    container_name: securex-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: securex_admin
+      DB_PASS: securex_super_secret_pass
+      DB_NAME: securex_db
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: securex_jwt_secret_token_signature_key_2026
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  postgres_data:
+  redis_data:
